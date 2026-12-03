@@ -8,6 +8,15 @@ const lightboxClose = document.querySelector('.lightbox-close');
 const lightboxPrev = document.querySelector('.lightbox-prev');
 const lightboxNext = document.querySelector('.lightbox-next');
 
+// Show the booking prompt immediately on the homepage.
+const bookingPopup = document.querySelector('.booking-popup');
+if (bookingPopup) {
+    bookingPopup.showModal();
+    bookingPopup.querySelectorAll('.booking-popup-close, .booking-popup-cta').forEach(button => {
+        button.addEventListener('click', () => bookingPopup.close());
+    });
+}
+
 let currentImageIndex = 0;
 let filteredImages = [];
 
